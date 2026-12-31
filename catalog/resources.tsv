@@ -1,0 +1,8 @@
+RobertWei3/RFQ-Agent|汽配 Excel 询价与报价复核|教学项目，使用模拟外部数据。先看价格依据、低置信度分流和人工复核。|汽车 制造业 工厂 询价 报价 定价 销售 RFQ
+gpsterling/rfq-quote-copilot|制造业询价邮件缺项检查|单页规则提取，适合研究公差、材料、交期的追问设计。复用代码前核实授权。|制造业 工厂 询价 报价 单据 提取 外贸 RFQ
+m-bain/whisperX|访谈转写与说话人区分|用时间戳关联访谈证据，发言人、数字和否定词仍需回听。|会议 访谈 录音 转写
+itsArthhere/visual-defect-detection|瓶身视觉缺陷检测|教学演示。关注误判和漏判，用新产线样本重新验证。|制造业 工厂 质检 检测 缺陷
+yeasy/forward_deployed_engineering_guide|FDE 现场交付与失败案例|查阅第 14 章和附录的决策、验收及客户接管模板。|制造业 供应链 背调 访谈 验收 复盘
+opea-project/GenAIExamples|知识问答与文档处理架构|按服务核对部署条件、算力和测试成本。|知识库 检索 文档 架构
+Azure/awesome-azd|应用模板展厅|参考索引字段、标签和模板发现流程。|案例库 检索 架构
+abbasmahdi-ai/ai-use-cases-library|企业 AI 案例数据集|当前外部案例索引的上游。保留案例编号，按原始来源核实效果。|案例库 背调

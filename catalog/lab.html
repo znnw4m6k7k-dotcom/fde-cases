@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FDE / 场景检索台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172b27;font:15px/1.7 "PingFang SC",sans-serif}main,header{width:min(1160px,92%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:22px 0;border-bottom:1px solid #bdc6bc}b,small,label{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.05em}header b{font-size:18px}i{background:#cbef55;padding:5px 9px;font-style:normal}nav{justify-content:start;flex-wrap:wrap}button,input{font:inherit;color:inherit;border:1px solid #cad0c8;padding:9px 14px;background:transparent;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{border-color:#34705e}button.on,.primary{background:#163e36;color:white}h1{font-size:clamp(28px,4vw,50px);letter-spacing:-.04em;margin:28px 0 16px}h2,h3,p{margin:8px 0}h2{font-size:25px}h3{font-size:17px}small,label{color:#46675d}#q{width:100%;background:white;padding:15px 20px;font-size:17px;margin-bottom:14px}section{display:grid;grid-template-columns:32% 1fr;gap:28px;margin:28px 0}aside button{display:block;text-align:left;width:100%;margin:10px 0;padding:18px;border:0;border-left:4px solid transparent;background:#e9ece5}aside button.active{border-color:#b7ec40;background:#173d35;color:white}.active small{color:#d2eaab}article{background:white;border:1px solid #d9ded7;padding:clamp(16px,3vw,34px);border-radius:10px;min-width:0}article nav{margin:20px 0;border-bottom:1px solid #dde3dd;gap:16px}article nav button{border:0;padding:8px 0;border-radius:0}article nav .sel{border-bottom:3px solid #22644e;font-weight:bold}blockquote{margin:15px 0;background:#f2f6ea;padding:18px;border-left:3px solid #89ab40}summary{cursor:pointer;font-weight:bold}details{margin:14px 0;padding:14px 0;border-top:1px solid #d6ded7}footer{padding:18px 0 42px;color:#51635e}#out{font-weight:bold;color:#205440}a{color:#205440} @media(max-width:740px){section{grid-template-columns:1fr;gap:10px}aside button{margin:5px 0;padding:10px}aside p{display:none}.row{flex-wrap:wrap}header b{font-size:14px}article nav{gap:12px}button{padding:7px 9px}}
+</style>
+<header><b><i>FDE</i>　场景检索台</b><small>离线原型 · 全部为虚构样例</small></header>
+<main><h1>这次客户想解决什么问题？</h1>
+<input id="q" type="search" aria-label="检索场景" placeholder="搜索行业、痛点或模块，例如「工厂 报价」"><nav id="filters"></nav>
+<section><aside id="list"></aside><article id="view"></article></section>
+<details><summary>收录规则与团队分工</summary>
+<p>诊断岗标出背调来源、录音时间和待确认项。交付岗把演示、依赖和模拟数据打成可独立运行的包。独验岗用第二组样本复测，记录可用范围和失败条件。总指挥核对版本、证据和授权，协调下一步。</p>
+<p>资料默认存入私有项目。共用模块从私有项目提取，带独立版本。公开内容单独导出并人工批准。公开索引不得携带内部链接或客户标识。</p></details>
+<footer>本页只在当前浏览器内运行。搜索按关键词匹配，导出的清单保存在本地。</footer></main>
+<script>
+const data=[
+['制造业','多规格询价容易漏算','工厂 五金 报价 询价 阶梯计价 数量 单价','销售收到多行询价单，改数量后仍按旧单价报价。','08:42','客户改到一百件时，我得重新查一次价格表。','达到 100 件时单价由 12 元切换为 10 元。','阶梯计价','数量 → 匹配价格档位 → 重算行金额 → 人工确认','只支持人民币、整数件、单一品类。','折扣能否叠加？含税口径和舍入规则是什么？','99 件应为 1188 元，100 件应为 1000 元，0 件应阻断。','件数',99,'可试用'],
+['检测服务','加急订单漏收服务费','检测 报价 加急 时效 费用 规则','同一项目存在不同履约时限，人工核价容易漏算加急费。','16:05','交期只剩一天时，要找主管确认能不能接。','模拟规则为 24 小时内加收 30%，接单仍需人工确认。','加急费计算','交期 → 费用规则 → 审批队列','仅演示定价，未连接排期系统。','节假日如何计算？谁有权批准加急？','24 小时应为 650 元，25 小时应为 500 元，负数应阻断。','交期（小时）',24,'需适配'],
+['外贸','客户跟进容易遗漏','销售 CRM 线索 跟进 提醒 客户管理','销售交接后，未回复的询盘没人继续跟。','21:10','周一开会才发现上周的询盘还没回。','超过 48 小时未联系时列入待办，禁止自动外发。','超时提醒','最后联系时间 → 超时判断 → 业务员待办','未去重，重复触发可能产生多条提醒。','客户时区、节假日和负责人替补如何处理？','48 小时无需提醒，49 小时需提醒。重复触发仍需补测。','未联系小时数',49,'暂缓复用']
+]
+const rules=data.map(row=>row.splice(6,1)[0])
+const $=s=>document.querySelector(s)
+let id=0,tab=0,filter='全部'
+const tabs=['复用判断','原始依据','试跑 Demo','技术与验收']
+function render(){
+ $('#filters').innerHTML=['全部','可试用','需适配','暂缓复用'].map(f=>'<button class="'+(filter===f?'on':'')+'" onclick="filter=this.textContent;render()">'+f+'</button>').join('')
+ const hits=data.map((d,i)=>i).filter(i=>(filter==='全部'||data[i][13]===filter)&&$('#q').value.toLowerCase().trim().split(/\s+/).every(w=>data[i].join(' ').toLowerCase().includes(w)))
+ if(!hits.includes(id)){id=hits[0];tab=0}
+ $('#list').innerHTML='<small>匹配场景 / '+hits.length+'</small>'+hits.map(i=>'<button class="'+(id===i?'active':'')+'" onclick="choose('+i+')"><small>0'+(i+1)+'　'+data[i][0]+' · '+data[i][13]+'</small><h3>'+data[i][1]+'</h3><p>'+data[i][6]+'</p></button>').join('')
+ if(!hits.length){$('#view').innerHTML='<h3>没有匹配场景</h3><button onclick="resetAll()">清空筛选</button>';return}
+ const d=data[id]
+ const pane=[
+ '<h3>原项目遇到的问题</h3><p>'+d[3]+'</p><blockquote><b>'+d[13]+' · '+d[6]+' v0.1</b><p>'+d[7]+'</p>'+d[8]+'</blockquote><h3>下次访谈先问</h3><p>'+d[9]+'</p><button class="primary" onclick="savePlan()">下载本场景复用清单 ↓</button>',
+ '<small>访谈 A01 · '+d[4]+' · 虚构转写片段</small><blockquote>“'+d[5]+'”</blockquote><h3>待确认的设计假设</h3><p>'+d[6]+'采用以下模拟规则，访谈原话不足以确定具体阈值。</p><p>'+rules[id]+'</p>',
+ '<p>输入正整数，观察临界值两侧的结果。</p><label for="n">'+d[11]+'</label><div><input type="number" id="n" oninput="calc()" value="'+d[12]+'"></div><blockquote id="out" aria-live="polite"></blockquote><p>'+d[10]+'</p>',
+ '<h3>模块边界</h3><p>'+d[7]+'</p><p>'+d[8]+'</p><h3>回归用例</h3><blockquote>'+d[10]+'</blockquote><p>仅为浏览器内的模拟计算，未接入生产服务。迁移时先核对规则、字段和权限，再用目标项目样本独立复测。</p>'
+ ]
+ $('#view').innerHTML='<small>LAB–0'+(id+1)+'　/　'+d[0]+'　/　模拟演示</small><h2>'+d[1]+'</h2><nav>'+tabs.map((t,i)=>'<button class="'+(tab===i?'sel':'')+'" onclick="tab='+i+';render()">'+t+'</button>').join('')+'</nav>'+pane[tab]
+ if(tab===2)calc()
+}
+function choose(i){id=i;tab=0;render()}function resetAll(){filter='全部';$('#q').value='';render()}
+function calc(){let n=Number($('#n').value);$('#out').textContent=(!Number.isSafeInteger(n)||n<1||n>1000000)?'请输入 1 至 1000000 的整数':id===0?n+' 件 × '+(n>=100?10:12)+' 元 = '+n*(n>=100?10:12)+' 元':id===1?(n<=24?'加急 650 元，待主管确认':'常规 500 元'):(n>48?'加入跟进待办':'无需提醒')}
+function savePlan(){const d=data[id],a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['# 虚构样例 · '+d[1]+'\n\n'+d[13]+' · '+d[6]+' v0.1\n\n'+d[7]+'\n\n限制：'+d[8]+'\n\n- [ ] 确认：'+d[9]+'\n- [ ] 复测：'+d[10]+'\n- [ ] 记录目标版本、复测人、日期和证据。\n- [ ] 核实授权后再对外使用。']));a.download='LAB-0'+(id+1)+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#q').oninput=render;render()
+</script></html>

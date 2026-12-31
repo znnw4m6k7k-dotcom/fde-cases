@@ -4,7 +4,13 @@
 
 [FDE 团队 Bot 配置与使用说明](bots/) · 4 个角色 · 13 个专用技能
 
-## 案例索引
+## 外部案例检索
+
+[下载离线检索台](https://raw.githubusercontent.com/znnw4m6k7k-dotcom/fde-cases/main/catalog/index.html) · [使用说明与数据来源](catalog/) · [虚构业务 Demo](catalog/lab.html)
+
+覆盖 3,023 条外部案例线索及 8 个技术参考。建议先搜「工厂 质检」或「询价」。
+
+## 自有公开案例索引
 
 | 编号 | 行业 | 业务场景 | 阶段 | 已验证结果 | 更新日期 |
 | --- | --- | --- | --- | --- | --- |
