@@ -5,9 +5,11 @@
 | 角色配置 | Agent | 职责 | 专用技能 |
 | --- | --- | --- | --- |
 | [FDE 老大](fde-4/SOUL.md) | codex | 判断范围、派单、跟进与汇报 | [2 项](fde-4/skills/) |
-| [FDE 诊断与老板简报](fde/SOUL.md) | antigravity | 背调、访谈拆解、选型、报价与合同草拟 | [4 项](fde/skills/) |
+| [FDE 诊断与老板简报](fde/SOUL.md) | antigravity | 背调、访谈拆解、选型、报价与合同草拟 | [5 项](fde/skills/) |
 | [FDE 交付总控](fde-2/SOUL.md) | claude | 设计、开发和自测 | [4 项](fde-2/skills/) |
 | [FDE 独立验收与复盘](fde-3/SOUL.md) | codex | 演示检查、独立复测与复盘 | [3 项](fde-3/skills/) |
+
+[行业智能体案例调研 Skill](fde/skills/fde-industry-case-research/SKILL.md)覆盖来源核验、案例排序、企业现状查重与脱敏交付。
 
 ## 在另一台机器上使用
 
